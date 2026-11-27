@@ -108,6 +108,105 @@ function themeScript(): Plugin {
   };
 }
 
+/**
+ * Dev and preview only: serves the site's `404.html` (with a 404 status) for
+ * page requests that match no HTML entry, mirroring Cloudflare Pages in
+ * production. Without it, Vite falls back to the home page or a blank 404.
+ * Requires `appType: "mpa"`. Missing assets still get a plain 404.
+ */
+function notFoundPage(): Plugin {
+  type Next = (err?: unknown) => void;
+  type Req = { method?: string; url?: string; headers: { accept?: string } };
+  type Res = {
+    statusCode: number;
+    setHeader(name: string, value: string): void;
+    end(body?: string): void;
+  };
+
+  /** True when this is a page navigation for an HTML file that doesn't exist. */
+  const isMissingPage = (req: Req, root: string) => {
+    if (req.method !== "GET" && req.method !== "HEAD") return false;
+    if (!req.headers.accept?.includes("text/html")) return false;
+    let pathname: string;
+    try {
+      pathname = decodeURIComponent((req.url ?? "/").split(/[?#]/)[0]);
+    } catch {
+      return true;
+    }
+    // Vite's MPA fallback has already rewritten existing pages to *.html.
+    const file = path.join(root, pathname);
+    return !(
+      pathname.endsWith(".html") &&
+      file.startsWith(root + path.sep) &&
+      existsSync(file)
+    );
+  };
+
+  /**
+   * Like Cloudflare Pages, redirects `/page` to `/page/` when that folder has
+   * an index.html. Returns true if it responded.
+   */
+  const redirectToFolder = (req: Req, res: Res, root: string) => {
+    const [pathname, query = ""] = (req.url ?? "/").split(/\?(.*)/s);
+    if (pathname.endsWith("/") || pathname.endsWith(".html")) return false;
+    let file: string;
+    try {
+      file = path.join(root, decodeURIComponent(pathname), "index.html");
+    } catch {
+      return false;
+    }
+    if (!file.startsWith(root + path.sep) || !existsSync(file)) return false;
+    res.statusCode = 308;
+    res.setHeader("Location", `${pathname}/${query && `?${query}`}`);
+    res.end();
+    return true;
+  };
+
+  const respond = (req: Req, res: Res, html: string) => {
+    res.statusCode = 404;
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.setHeader("Cache-Control", "no-cache");
+    res.end(req.method === "HEAD" ? undefined : html);
+  };
+
+  return {
+    name: "sp:not-found-page",
+    configureServer(server) {
+      const root = path.resolve(server.config.root);
+      // Returned hook runs after Vite's static and HTML fallback middlewares.
+      return () => {
+        server.middlewares.use(async (req: Req, res: Res, next: Next) => {
+          if (!isMissingPage(req, root)) return next();
+          if (redirectToFolder(req, res, root)) return;
+          try {
+            const html = readFileSync(path.join(root, "404.html"), "utf-8");
+            respond(
+              req,
+              res,
+              await server.transformIndexHtml("/404.html", html),
+            );
+          } catch (err) {
+            next(err);
+          }
+        });
+      };
+    },
+    configurePreviewServer(server) {
+      const root = path.resolve(server.config.root);
+      const outDir = path.resolve(root, server.config.build.outDir);
+      return () => {
+        server.middlewares.use((req: Req, res: Res, next: Next) => {
+          const file = path.join(outDir, "404.html");
+          if (!isMissingPage(req, outDir)) return next();
+          if (redirectToFolder(req, res, outDir)) return;
+          if (!existsSync(file)) return next();
+          respond(req, res, readFileSync(file, "utf-8"));
+        });
+      };
+    },
+  };
+}
+
 interface SiteConfigOptions {
   /** Folder containing the site's HTML entries. */
   root: string;
@@ -126,6 +225,9 @@ interface SiteConfigOptions {
 export function createSiteConfig(options: SiteConfigOptions): UserConfig {
   return defineConfig({
     root: options.root,
+    // Multi-page app: no SPA fallback to index.html. Unknown URLs get the
+    // 404 page (Cloudflare Pages in production, notFoundPage() locally).
+    appType: "mpa",
     publicDir: options.publicDir,
     envDir: repoRoot,
     cacheDir: fromRoot("node_modules/.vite", path.basename(options.outDir)),
@@ -134,6 +236,7 @@ export function createSiteConfig(options: SiteConfigOptions): UserConfig {
       react(),
       tailwindcss(),
       themeScript(),
+      notFoundPage(),
       ...(path.resolve(options.root) === repoRoot ? [] : [repoSourceInDev()]),
       ...(options.plugins ?? []),
     ],

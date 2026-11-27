@@ -17,7 +17,7 @@ Never use npm or yarn. Never edit `pnpm-lock.yaml` by hand.
 
 ## Architecture
 
-- Every page has its own root-level folder with `index.html` (`about-us/`, `privacy-policy/`, `terms-and-conditions/`, `contact-us/`, `credits/`, `disclaimer/`, `faq/`, and one per utility).
+- Every page has its own root-level folder with `index.html` (`about-us/`, `privacy-policy/`, `terms-and-conditions/`, `contact-us/`, `credits/`, and one per utility).
 - Root website: HTML entries and its own `public/` live in `root-site/`, the app in `src/apps/root/`. It reuses the shared `Layout` with `rootChrome` from `site.ts`; brand assets are shared from `public/assets/`.
 - Site pages share `src/apps/site/main.tsx`. Each utility has its own entry at `src/apps/<utility>/main.tsx`.
 - Shared code goes in `src/shared/` (`components/`, `components/ui/` for shadcn, `config/`, `hooks/`, `lib/`, `stores/`, `styles/`).

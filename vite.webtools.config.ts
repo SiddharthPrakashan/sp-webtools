@@ -15,8 +15,6 @@ export default createSiteConfig({
     termsAndConditions: fromRoot("terms-and-conditions/index.html"),
     contactUs: fromRoot("contact-us/index.html"),
     credits: fromRoot("credits/index.html"),
-    disclaimer: fromRoot("disclaimer/index.html"),
-    faq: fromRoot("faq/index.html"),
     notFound: fromRoot("404.html"),
 
     // Utility applications
