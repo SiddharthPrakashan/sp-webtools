@@ -1,14 +1,12 @@
 import type { ComponentType } from "react";
 
 import { Layout } from "@components/Layout";
+import { NotFound } from "@components/NotFound";
 import { webtoolsChrome } from "@config/site";
 import AboutUs from "@site/pages/AboutUs";
 import ContactUs from "@site/pages/ContactUs";
 import Credits from "@site/pages/Credits";
-import Disclaimer from "@site/pages/Disclaimer";
-import Faq from "@site/pages/Faq";
 import Home from "@site/pages/Home";
-import NotFound from "@site/pages/NotFound";
 import PrivacyPolicy from "@site/pages/PrivacyPolicy";
 import TermsAndConditions from "@site/pages/TermsAndConditions";
 
@@ -19,8 +17,6 @@ const pages: Record<string, ComponentType> = {
   "terms-and-conditions": TermsAndConditions,
   "contact-us": ContactUs,
   credits: Credits,
-  disclaimer: Disclaimer,
-  faq: Faq,
 };
 
 interface AppProps {
