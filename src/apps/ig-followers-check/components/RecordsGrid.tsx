@@ -88,7 +88,11 @@ const tagColumn = (field: TagField): ColDef<InstagramRecord> => ({
   headerComponent: TagHeader,
   headerClass: "px-0!",
   cellDataType: "boolean",
-  cellClass: "cursor-pointer px-0! [&_.ag-checkbox-cell]:justify-center!",
+  cellClass: cn(
+    "cursor-pointer px-0! touch-manipulation",
+    "[&_.ag-checkbox-cell]:justify-center!",
+    "[&_input[type=checkbox]]:touch-manipulation"
+  ),
   cellRendererParams: { disabled: false },
   editable: false,
   sortable: false,

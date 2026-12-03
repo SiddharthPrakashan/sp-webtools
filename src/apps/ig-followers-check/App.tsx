@@ -260,7 +260,7 @@ export default function App() {
                   placeholder="Search username…"
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
-                  className="h-9 w-full rounded-md border bg-background pr-3 pl-9 text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  className="h-9 w-full rounded-md border bg-background pr-3 pl-9 text-sm any-pointer-coarse:text-base outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                 />
               </label>
 
@@ -281,7 +281,7 @@ export default function App() {
                       type="checkbox"
                       checked={tagFilters.includes(field)}
                       onChange={() => toggleTagFilter(field)}
-                      className="size-4 accent-primary"
+                      className="size-4 accent-primary touch-manipulation"
                     />
                     <Tag
                       className={cn("size-4", tagStyles[field].icon)}
@@ -295,7 +295,7 @@ export default function App() {
                     type="checkbox"
                     checked={tagFilters.includes("untagged")}
                     onChange={() => toggleTagFilter("untagged")}
-                    className="size-4 accent-primary"
+                    className="size-4 accent-primary touch-manipulation"
                   />
                   Untagged
                 </label>
