@@ -2,6 +2,7 @@ import { useCallback, useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import {
   CircleCheck,
+  CirclePlay,
   LoaderCircle,
   Search,
   ShieldCheck,
@@ -10,6 +11,7 @@ import {
 
 import { ErrorAlert } from "@components/ErrorAlert";
 import { Layout } from "@components/Layout";
+import { buttonVariants } from "@ui/button";
 import { siteConfig, webtoolsChrome } from "@config/site";
 import { cn } from "@lib/utils";
 import { db, type TagField } from "@ig-followers-check/db";
@@ -136,6 +138,35 @@ export default function App() {
             Files are processed in your browser and results are saved only on
             this device. Nothing is uploaded.
           </p>
+          <div className="space-y-2 pt-1">
+            <p className="text-sm font-medium">
+              Not sure how it works? Watch our step-by-step tutorial
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <a
+                href="https://youtube.com/shorts/2HQChQVOLis"
+                aria-label="Watch Instagram Followers Checker Tutorial on YouTube"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonVariants({ variant: "outline", size: "sm" })}
+              >
+                <CirclePlay aria-hidden="true" />
+                Watch on YouTube
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+              <a
+                href="https://www.instagram.com/reel/DgfmGOluuu8/"
+                aria-label="Watch Instagram Followers Checker Tutorial on Instagram"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonVariants({ variant: "outline", size: "sm" })}
+              >
+                <CirclePlay aria-hidden="true" />
+                Watch on Instagram
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </div>
+          </div>
         </header>
 
         <section aria-label="Import" className="space-y-4">
