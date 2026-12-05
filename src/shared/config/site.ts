@@ -48,6 +48,12 @@ export const socialLinks: SocialLink[] = [
     handle: "@siddharth.prakashan",
     href: "https://youtube.com/@siddharth.prakashan",
   },
+  {
+    platform: "linkedin",
+    label: "LinkedIn",
+    handle: "@siddharth-prakashan-099820158",
+    href: "https://www.linkedin.com/in/siddharth-prakashan-099820158",
+  },
 ];
 
 export const tools: Tool[] = [
