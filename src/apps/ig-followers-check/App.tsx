@@ -7,6 +7,7 @@ import {
   Search,
   ShieldCheck,
   Tag,
+  TriangleAlert,
 } from "lucide-react";
 
 import { ErrorAlert } from "@components/ErrorAlert";
@@ -39,7 +40,7 @@ const exportSteps = [
 ];
 
 export default function App() {
-  const records = useLiveQuery(() => db.records.toArray(), []);
+  const records = useLiveQuery(() => db.records.reverse().toArray(), []);
 
   const relationship = useIgSettingsStore((state) => state.relationship);
   const setRelationship = useIgSettingsStore((state) => state.setRelationship);
@@ -138,6 +139,20 @@ export default function App() {
             Files are processed in your browser and results are saved only on
             this device. Nothing is uploaded.
           </p>
+          <div className="flex items-start gap-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-300">
+            <TriangleAlert
+              className="mt-0.5 size-4 shrink-0"
+              aria-hidden="true"
+            />
+            <div className="min-w-0 space-y-1 leading-6">
+              <p className="font-semibold">Open in Your Browser</p>
+              <p>
+                Using Instagram&apos;s built-in browser? Some features may not
+                work. Open this page in Chrome, Safari, or another browser for
+                the best experience.
+              </p>
+            </div>
+          </div>
           <div className="space-y-2 pt-1">
             <p className="text-sm font-medium">
               Not sure how it works? Watch our step-by-step tutorial
