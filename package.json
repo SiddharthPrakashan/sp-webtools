@@ -12,7 +12,10 @@
     "dev": "vite --config vite.webtools.config.ts",
     "dev:root": "vite --config vite.root.config.ts",
     "build": "tsc -b && pnpm build:webtools && pnpm build:root",
-    "build:webtools": "vite build --config vite.webtools.config.ts",
+    "build:webtools": "pnpm build:webtools:client && pnpm build:webtools:ssr && pnpm build:webtools:prerender",
+    "build:webtools:client": "vite build --config vite.webtools.config.ts",
+    "build:webtools:ssr": "vite build --config vite.webtools.ssr.config.ts",
+    "build:webtools:prerender": "node scripts/prerender.mjs",
     "build:root": "vite build --config vite.root.config.ts",
     "preview": "vite preview --config vite.webtools.config.ts",
     "preview:root": "vite preview --config vite.root.config.ts",
@@ -22,7 +25,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "pnpm typecheck && pnpm lint",
-    "clean": "rm -rf dist-webtools dist-root node_modules/.vite"
+    "clean": "rm -rf dist-webtools dist-root .prerender node_modules/.vite"
   },
   "dependencies": {
     "ag-grid-community": "36.2.0",

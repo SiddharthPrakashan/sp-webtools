@@ -242,6 +242,7 @@ export function createSiteConfig(options: SiteConfigOptions): UserConfig {
     ],
     define: {
       __APP_VERSION__: JSON.stringify(pkg.version),
+      __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()),
     },
     resolve: {
       alias: {

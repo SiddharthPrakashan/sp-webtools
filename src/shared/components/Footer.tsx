@@ -1,12 +1,20 @@
+import { useSyncExternalStore } from "react";
+
 import { SocialIcon } from "@components/SocialIcon";
 import { socialLinks, type SiteChrome } from "@config/site";
+
+const subscribeToYear = () => () => {};
+const getYear = () => new Date().getFullYear();
+// Prerendered HTML carries the build year. Hydration starts from the same
+// value, then React re-renders with the visitor's current year if different.
+const getBuildYear = () => __BUILD_YEAR__;
 
 interface FooterProps {
   site: SiteChrome;
 }
 
 export function Footer({ site }: FooterProps) {
-  const year = new Date().getFullYear();
+  const year = useSyncExternalStore(subscribeToYear, getYear, getBuildYear);
 
   return (
     <footer className="border-t">

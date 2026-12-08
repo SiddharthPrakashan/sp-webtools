@@ -120,7 +120,11 @@ export default function App() {
   );
 
   return (
-    <Layout site={webtoolsChrome} showAds={false}>
+    <Layout
+      site={webtoolsChrome}
+      currentPath="/ig-followers-check/"
+      showAds={false}
+    >
       <div className="space-y-8">
         <header className="max-w-3xl space-y-3">
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
@@ -218,12 +222,10 @@ export default function App() {
           )}
         </section>
 
-        {records === undefined ? (
-          <p className="flex items-center gap-2 text-muted-foreground">
-            <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
-            Loading saved results…
-          </p>
-        ) : !hasRecords ? (
+        {/* Saved records load from IndexedDB after the page mounts. Until then
+            (including in the prerendered HTML) show the export instructions,
+            like the import button, which also assumes there are no records. */}
+        {!records?.length ? (
           <section
             aria-labelledby="how-heading"
             className="max-w-3xl space-y-4 rounded-xl border p-6"
