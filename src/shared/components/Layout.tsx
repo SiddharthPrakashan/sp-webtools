@@ -9,6 +9,12 @@ import { useApplyTheme } from "@hooks/useTheme";
 
 interface LayoutProps {
   site: SiteChrome;
+  /**
+   * URL path of the current page (for example "/about-us/"), used to highlight
+   * its navbar link; null when no link should be highlighted (404 page). Passed
+   * explicitly so prerendered and browser markup match.
+   */
+  currentPath: string | null;
   children: ReactNode;
   /**
    * Show the ad slots below the navbar and above the footer. Off by default.
@@ -21,7 +27,12 @@ interface LayoutProps {
 
 const adContainer = "mx-auto w-full max-w-6xl px-4 sm:px-6";
 
-export function Layout({ site, children, showAds = false }: LayoutProps) {
+export function Layout({
+  site,
+  currentPath,
+  children,
+  showAds = false,
+}: LayoutProps) {
   useApplyTheme();
 
   return (
@@ -32,7 +43,7 @@ export function Layout({ site, children, showAds = false }: LayoutProps) {
       >
         Skip to content
       </a>
-      <Navbar site={site} />
+      <Navbar site={site} currentPath={currentPath} />
       {showAds && (
         <AdSlot
           slot={adSlots.belowNavbar}

@@ -9,7 +9,7 @@ SP WebTools (https://spwebtools.com): independent, privacy-focused browser utili
 ## Commands
 
 - `pnpm dev` / `pnpm preview`: SP WebTools. `pnpm dev:root` / `pnpm preview:root`: root website
-- `pnpm build`: type check and build both sites. `pnpm build:webtools` → `dist-webtools/`, `pnpm build:root` → `dist-root/`
+- `pnpm build`: type check and build both sites. `pnpm build:webtools` → `dist-webtools/` (client build, SSR build, then prerender; see `docs/vite-config.md`), `pnpm build:root` → `dist-root/`
 - `pnpm check`: type check and lint
 - `pnpm add <pkg>` / `pnpm add -D <pkg>` / `pnpm remove <pkg>`
 
@@ -32,6 +32,10 @@ Never use npm or yarn. Never edit `pnpm-lock.yaml` by hand.
 - Direct navigation and refresh must work on every page.
 - Add new HTML entries to `vite.webtools.config.ts` (or `vite.root.config.ts` for the root website). Shared Vite settings live in `vite.shared.ts`.
 - Keep a top-level `404.html` so Cloudflare Pages does not treat the site as an SPA.
+
+## Static generation
+
+SP WebTools pages are prerendered at build time and hydrated in the browser (`docs/vite-config.md`). Every WebTools HTML entry needs `<div id="root"><!--app-html--></div>` and a mapping in `src/entry-server.tsx`; the build fails otherwise. Components must render the same markup in Node and on the first browser render: no `window`/`document`/storage access during render or at module scope.
 
 ## Import aliases
 
@@ -86,7 +90,7 @@ Every public page needs a unique title and description, a canonical URL, Open Gr
 ## Adding a utility
 
 1. Create `src/apps/<name>/` with `main.tsx` and `App.tsx`.
-2. Create `<name>/index.html` and add it to `vite.webtools.config.ts`.
+2. Create `<name>/index.html` (root: `<div id="root"><!--app-html--></div>`), add it to `vite.webtools.config.ts` and map it in `src/entry-server.tsx`; mount with `mountPage()` from `@lib/mount-page` in `main.tsx`.
 3. Add its metadata to `src/shared/config/site.ts` (this feeds nav, home, About and Privacy).
 4. Add it to `public/sitemap.xml`, and add PWA files in `public/<name>/` if needed.
 5. Run `pnpm check` and `pnpm build`.
