@@ -120,11 +120,7 @@ export default function App() {
   );
 
   return (
-    <Layout
-      site={webtoolsChrome}
-      currentPath="/ig-followers-check/"
-      showAds={false}
-    >
+    <Layout site={webtoolsChrome} currentPath="/ig-followers-check/">
       <div className="space-y-8">
         <header className="max-w-3xl space-y-3">
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">

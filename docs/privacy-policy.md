@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated: November 4, 2026**
+**Last updated: December 16, 2026**
 
 Welcome to **SP WebTools** (`https://spwebtools.com`). Your privacy is important to us. This Privacy Policy explains how our website handles information, how browser storage works, and how third-party services may collect information when you use our website.
 
@@ -77,42 +77,14 @@ However, third-party services integrated into or used by our website may use coo
 These services may use such technologies for:
 
 - Website analytics and performance measurement.
-- Advertising delivery and measurement.
 - Fraud prevention and security.
 - Understanding visitor interactions.
-- Advertising personalization, where enabled and permitted.
 
 Cookie usage depends on the third-party services enabled and their respective configurations.
 
-You can manage or disable cookies through your browser settings. Blocking certain cookies may affect third-party services or advertising functionality.
+You can manage or disable cookies through your browser settings. Blocking certain cookies may affect third-party services.
 
-## 5. Google AdSense and Advertising
-
-We may use Google AdSense to display advertisements on our website.
-
-Google and its advertising partners may use cookies or similar technologies to:
-
-- Display advertisements.
-- Measure advertising performance.
-- Prevent fraudulent advertising activity.
-- Limit repeated advertisements.
-- Provide personalized or non-personalized advertisements, depending on your settings and applicable consent requirements.
-
-Google's advertising technologies may collect information about your visits to this website and other websites to provide relevant advertisements.
-
-You can learn more about Google's advertising technologies here:
-
-https://policies.google.com/technologies/partner-sites
-
-You can manage your advertising personalization settings here:
-
-https://adssettings.google.com/
-
-For more information about Google's privacy practices:
-
-https://policies.google.com/privacy
-
-## 6. Analytics, Hosting and Security Services
+## 5. Analytics, Hosting and Security Services
 
 We use Cloudflare services for website hosting, delivery, performance, and security.
 
@@ -126,7 +98,7 @@ https://www.cloudflare.com/privacypolicy/
 
 If additional analytics services are introduced, their data collection and processing practices will be covered by their respective privacy policies.
 
-## 7. Third-Party Websites and Social Media
+## 6. Third-Party Websites and Social Media
 
 Our website may contain links to external websites, social media platforms, documentation, and other third-party resources.
 
@@ -134,17 +106,17 @@ When you visit these external websites, their own privacy policies and terms app
 
 We do not control how third-party websites collect, use, or process your information. We encourage you to review their privacy policies before interacting with them.
 
-## 8. Data Sharing and Disclosure
+## 7. Data Sharing and Disclosure
 
 We do not sell, rent, or trade your personal information.
 
 Since our utility tools process files and inputs locally in your browser, we do not receive those file contents through the normal operation of these tools.
 
-Limited technical information may be processed by hosting, security, analytics, and advertising providers to deliver their services.
+Limited technical information may be processed by hosting, security, and analytics providers to deliver their services.
 
 We may also disclose information when required by applicable laws, regulations, or valid legal requests.
 
-## 9. Data Security and Retention
+## 8. Data Security and Retention
 
 We take reasonable measures to maintain the security and reliability of our website.
 
@@ -156,13 +128,13 @@ Information received through voluntary email or social media communications may 
 
 No method of electronic storage or transmission is completely secure, and we cannot guarantee absolute security.
 
-## 10. Children's Privacy
+## 9. Children's Privacy
 
 Our website and tools are not specifically directed at children under the age of 13.
 
 We do not knowingly collect personal information from children under 13. If you believe a child has provided personal information to us, please contact us so that we can take appropriate action.
 
-## 11. Your Privacy Rights
+## 10. Your Privacy Rights
 
 Depending on your location and applicable laws, you may have the right to:
 
@@ -176,7 +148,7 @@ You can also clear locally stored information through your browser settings.
 
 To exercise applicable privacy rights regarding information we hold, contact us using the details below.
 
-## 12. Changes to This Privacy Policy
+## 11. Changes to This Privacy Policy
 
 We may update this Privacy Policy from time to time to reflect changes in our website, tools, third-party services, or applicable legal requirements.
 
@@ -184,7 +156,7 @@ Any changes will be published on this page with an updated "Last updated" date.
 
 We encourage visitors to review this page periodically.
 
-## 13. Contact Us
+## 12. Contact Us
 
 If you have questions, concerns, or requests regarding this Privacy Policy or our data practices, you can contact us through:
 

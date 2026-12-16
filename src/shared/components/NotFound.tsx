@@ -4,8 +4,7 @@ import { buttonVariants } from "@ui/button";
 
 /**
  * 404 content for both sites. Rendered by the `404.html` entries, which
- * Cloudflare Pages serves for unknown URLs. Never show ads on this page
- * (docs/adsense-policy.md).
+ * Cloudflare Pages serves for unknown URLs.
  */
 export function NotFound() {
   return (

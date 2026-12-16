@@ -44,7 +44,6 @@ utility/
 │ └── index.html → /image-compressor/
 │
 ├── public/
-│ ├── ads.txt
 │ ├── robots.txt
 │ ├── sitemap.xml
 │ ├── favicon.ico
@@ -84,7 +83,6 @@ utility/
 │ │ ├── Navbar.tsx
 │ │ ├── Footer.tsx
 │ │ ├── LegalPage.tsx
-│ │ ├── AdSlot.tsx
 │ │ ├── SEO.tsx
 │ │ ├── PWARegistration.tsx
 │ │ │
@@ -104,7 +102,6 @@ utility/
 │ │ └── navigation.ts
 │ │
 │ ├── hooks/
-│ │ ├── useAdBlockCheck.ts
 │ │ └── useMediaQuery.ts
 │ │
 │ ├── lib/

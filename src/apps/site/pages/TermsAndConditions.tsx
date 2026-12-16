@@ -4,7 +4,7 @@ import { LegalContact, LegalPage } from "@site/components/LegalPage";
 // Source: docs/terms-and-conditions.md. Keep both in sync.
 export default function TermsAndConditions() {
   return (
-    <LegalPage title="Terms and Conditions" lastUpdated="November 2, 2026">
+    <LegalPage title="Terms and Conditions" lastUpdated="December 16, 2026">
       <p>
         Welcome to <strong>{siteConfig.name}</strong> (
         <code>{siteConfig.url}</code>). These Terms and Conditions govern your
@@ -189,19 +189,10 @@ export default function TermsAndConditions() {
         </p>
       </section>
 
-      <section aria-labelledby="advertising">
-        <h2 id="advertising">7. Advertising and Third-Party Services</h2>
+      <section aria-labelledby="third-party-services">
+        <h2 id="third-party-services">7. Third-Party Services</h2>
         <p>
-          We may display advertisements through Google AdSense or other
-          advertising providers.
-        </p>
-        <p>
-          Third-party advertising providers may use cookies or similar
-          technologies to display and measure advertisements, subject to their
-          respective policies and applicable consent requirements.
-        </p>
-        <p>
-          We may also use third-party services for hosting, website delivery,
+          We may use third-party services for hosting, website delivery,
           analytics, and security.
         </p>
         <p>
@@ -209,8 +200,8 @@ export default function TermsAndConditions() {
           practices of third-party providers.
         </p>
         <p>
-          Interactions with third-party advertisements or external websites are
-          at your own discretion and risk.
+          Interactions with external websites are at your own discretion and
+          risk.
         </p>
       </section>
 

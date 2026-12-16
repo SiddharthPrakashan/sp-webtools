@@ -369,7 +369,7 @@ Avoid nondeterministic or environment-dependent initial markup, including random
 
 Check invalid HTML nesting and differences in provider state, conditional wrappers, and Suspense boundaries. Do not suppress hydration warnings or force a client rerender as a substitute for fixing mismatches.
 
-Keep existing third-party scripts, analytics, and ads browser-only where required. Do not run third-party ad code or analytics during prerendering, and do not change ad placements, privacy behavior, or consent handling as part of this task.
+Keep existing third-party scripts and analytics browser-only where required. Do not run third-party code or analytics during prerendering, and do not change privacy behavior or consent handling as part of this task.
 
 ## Cloudflare Pages and PWA
 
@@ -410,7 +410,7 @@ Implement the changes in the repository, not merely a proposal. Keep the diff fo
 
 ## Motivation and limitations
 
-The purpose is to make the site's existing public content available in the initial HTML for users, search crawlers, and other consumers, while retaining the React experience and static hosting. This can improve content discoverability and initial rendering, but it does not guarantee better search rankings, performance scores, or Google AdSense approval. Original content quality and ad placement compliance remain separate concerns.
+The purpose is to make the site's existing public content available in the initial HTML for users, search crawlers, and other consumers, while retaining the React experience and static hosting. This can improve content discoverability and initial rendering, but it does not guarantee better search rankings or performance scores. Original content quality remains a separate concern.
 
 The approach is based on the supplied Vite configuration; exact component paths, package versions, provider setup, and SSR compatibility must be verified against the actual repository.
 
