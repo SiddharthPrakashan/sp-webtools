@@ -1,6 +1,6 @@
 # Terms and Conditions
 
-**Last updated: November 2, 2026**
+**Last updated: December 16, 2026**
 
 Welcome to **SP WebTools** (`https://spwebtools.com`). These Terms and Conditions govern your access to and use of our website and the tools and services provided through it.
 
@@ -87,17 +87,13 @@ Some components of our website may use third-party open-source libraries, framew
 
 Where applicable, relevant acknowledgements and third-party credits may be provided on our Credits page.
 
-## 7. Advertising and Third-Party Services
+## 7. Third-Party Services
 
-We may display advertisements through Google AdSense or other advertising providers.
-
-Third-party advertising providers may use cookies or similar technologies to display and measure advertisements, subject to their respective policies and applicable consent requirements.
-
-We may also use third-party services for hosting, website delivery, analytics, and security.
+We may use third-party services for hosting, website delivery, analytics, and security.
 
 We are not responsible for the content, products, services, or privacy practices of third-party providers.
 
-Interactions with third-party advertisements or external websites are at your own discretion and risk.
+Interactions with external websites are at your own discretion and risk.
 
 ## 8. External Links
 

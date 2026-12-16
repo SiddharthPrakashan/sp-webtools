@@ -12,7 +12,7 @@ function ExternalLink({ href }: { href: string }) {
 // Source: docs/privacy-policy.md. Keep both in sync.
 export default function PrivacyPolicy() {
   return (
-    <LegalPage title="Privacy Policy" lastUpdated="November 4, 2026">
+    <LegalPage title="Privacy Policy" lastUpdated="December 16, 2026">
       <p>
         Welcome to <strong>{siteConfig.name}</strong> (
         <code>{siteConfig.url}</code>). Your privacy is important to us. This
@@ -165,10 +165,8 @@ export default function PrivacyPolicy() {
         <p>These services may use such technologies for:</p>
         <ul>
           <li>Website analytics and performance measurement.</li>
-          <li>Advertising delivery and measurement.</li>
           <li>Fraud prevention and security.</li>
           <li>Understanding visitor interactions.</li>
-          <li>Advertising personalization, where enabled and permitted.</li>
         </ul>
         <p>
           Cookie usage depends on the third-party services enabled and their
@@ -176,54 +174,13 @@ export default function PrivacyPolicy() {
         </p>
         <p>
           You can manage or disable cookies through your browser settings.
-          Blocking certain cookies may affect third-party services or
-          advertising functionality.
-        </p>
-      </section>
-
-      <section aria-labelledby="google-adsense">
-        <h2 id="google-adsense">5. Google AdSense and Advertising</h2>
-        <p>
-          We may use Google AdSense to display advertisements on our website.
-        </p>
-        <p>
-          Google and its advertising partners may use cookies or similar
-          technologies to:
-        </p>
-        <ul>
-          <li>Display advertisements.</li>
-          <li>Measure advertising performance.</li>
-          <li>Prevent fraudulent advertising activity.</li>
-          <li>Limit repeated advertisements.</li>
-          <li>
-            Provide personalized or non-personalized advertisements, depending
-            on your settings and applicable consent requirements.
-          </li>
-        </ul>
-        <p>
-          Google&apos;s advertising technologies may collect information about
-          your visits to this website and other websites to provide relevant
-          advertisements.
-        </p>
-        <p>
-          You can learn more about Google&apos;s advertising technologies here:
-        </p>
-        <p>
-          <ExternalLink href="https://policies.google.com/technologies/partner-sites" />
-        </p>
-        <p>You can manage your advertising personalization settings here:</p>
-        <p>
-          <ExternalLink href="https://adssettings.google.com/" />
-        </p>
-        <p>For more information about Google&apos;s privacy practices:</p>
-        <p>
-          <ExternalLink href="https://policies.google.com/privacy" />
+          Blocking certain cookies may affect third-party services.
         </p>
       </section>
 
       <section aria-labelledby="hosting-security">
         <h2 id="hosting-security">
-          6. Analytics, Hosting and Security Services
+          5. Analytics, Hosting and Security Services
         </h2>
         <p>
           We use Cloudflare services for website hosting, delivery, performance,
@@ -251,7 +208,7 @@ export default function PrivacyPolicy() {
 
       <section aria-labelledby="third-party-websites">
         <h2 id="third-party-websites">
-          7. Third-Party Websites and Social Media
+          6. Third-Party Websites and Social Media
         </h2>
         <p>
           Our website may contain links to external websites, social media
@@ -269,7 +226,7 @@ export default function PrivacyPolicy() {
       </section>
 
       <section aria-labelledby="data-sharing">
-        <h2 id="data-sharing">8. Data Sharing and Disclosure</h2>
+        <h2 id="data-sharing">7. Data Sharing and Disclosure</h2>
         <p>We do not sell, rent, or trade your personal information.</p>
         <p>
           Since our utility tools process files and inputs locally in your
@@ -278,7 +235,7 @@ export default function PrivacyPolicy() {
         </p>
         <p>
           Limited technical information may be processed by hosting, security,
-          analytics, and advertising providers to deliver their services.
+          and analytics providers to deliver their services.
         </p>
         <p>
           We may also disclose information when required by applicable laws,
@@ -287,7 +244,7 @@ export default function PrivacyPolicy() {
       </section>
 
       <section aria-labelledby="security-retention">
-        <h2 id="security-retention">9. Data Security and Retention</h2>
+        <h2 id="security-retention">8. Data Security and Retention</h2>
         <p>
           We take reasonable measures to maintain the security and reliability
           of our website.
@@ -314,7 +271,7 @@ export default function PrivacyPolicy() {
       </section>
 
       <section aria-labelledby="childrens-privacy">
-        <h2 id="childrens-privacy">10. Children&apos;s Privacy</h2>
+        <h2 id="childrens-privacy">9. Children&apos;s Privacy</h2>
         <p>
           Our website and tools are not specifically directed at children under
           the age of 13.
@@ -327,7 +284,7 @@ export default function PrivacyPolicy() {
       </section>
 
       <section aria-labelledby="privacy-rights">
-        <h2 id="privacy-rights">11. Your Privacy Rights</h2>
+        <h2 id="privacy-rights">10. Your Privacy Rights</h2>
         <p>
           Depending on your location and applicable laws, you may have the right
           to:
@@ -350,7 +307,7 @@ export default function PrivacyPolicy() {
       </section>
 
       <section aria-labelledby="policy-changes">
-        <h2 id="policy-changes">12. Changes to This Privacy Policy</h2>
+        <h2 id="policy-changes">11. Changes to This Privacy Policy</h2>
         <p>
           We may update this Privacy Policy from time to time to reflect changes
           in our website, tools, third-party services, or applicable legal
@@ -364,7 +321,7 @@ export default function PrivacyPolicy() {
       </section>
 
       <section aria-labelledby="contact-us">
-        <h2 id="contact-us">13. Contact Us</h2>
+        <h2 id="contact-us">12. Contact Us</h2>
         <p>
           If you have questions, concerns, or requests regarding this Privacy
           Policy or our data practices, you can contact us through:
