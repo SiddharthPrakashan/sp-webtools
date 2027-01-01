@@ -41,9 +41,20 @@ plugins: [
 - Precache: the utility page (served from its clean URL `/<utility>/`), its manifest, the hashed scripts and styles its built HTML references, and the shared brand icons listed in `pwaIcons` in `vite.shared.ts` (favicons, apple-touch-icon, android-chrome 192/512; about 313 KB). The icons are not hashed, so Workbox stores a content revision and the next build re-downloads an icon that changed. If a utility uses another icon, add it to `pwaIcons`.
 - Navigations within `/<utility>/` are served from the precached page, so the utility works offline.
 - Other build scripts and styles in `/assets/` (lazy chunks) are cached on first use (cache first, cache `<utility>-assets`). Other images in `/assets/` (logos for link previews, credits photos) are not cached.
-- Updates: `skipWaiting` + `clientsClaim`. A new build activates right away and is used on the next page load.
+- Updates: `registerType: "autoUpdate"` with `skipWaiting` + `clientsClaim`. A new build activates right away, but open pages keep running the old version. `<PwaPrompt>` tells the user that an update is available and to close all tabs to get it (a reload also works). Nothing reloads automatically.
+- Update checks: the browser checks on page load, and `registerSW()` checks again when the user returns to the app (at most once an hour).
 - Cache names are prefixed with the utility name (Workbox `cacheId`). Outdated precaches are cleaned up for this worker's scope only; never delete another app's caches.
 - Never cache user files, parsed results or other sensitive data. User data stays in IndexedDB / `localStorage`, never in Cache Storage.
+
+## Install and update popup
+
+Every utility renders `<PwaPrompt>` from `@components/PwaPrompt` once in its `App.tsx`. `registerSW()` puts the status it shows in `src/shared/stores/pwa.ts` (in memory only).
+
+- Chrome, Edge and other Chromium browsers: the popup opens the browser's install dialog (`beforeinstallprompt`).
+- iOS and iPadOS: there is no install dialog, so the popup explains Share, then Add to Home Screen. It is hidden in in-app browsers such as Instagram's, which can't do this.
+- Other browsers (for example Firefox) get no install popup.
+- Dismissing the install popup hides it for 30 days. The time is stored in the utility's own settings store (`installDismissedAt`), passed in with `onInstallDismiss`.
+- An available update takes priority over the install popup.
 
 ## Shared origin
 
@@ -58,3 +69,5 @@ plugins: [
 ## Testing
 
 Test installation and offline behavior for each utility independently with `pnpm build && pnpm preview` (Chrome DevTools, Application tab, Manifest and Service Workers, then tick Offline and reload).
+
+To test the update popup, keep the preview page open, change something visible, run `pnpm build` again and reload: the old version loads first, then the popup appears. Close the tab and open it again to get the new version.

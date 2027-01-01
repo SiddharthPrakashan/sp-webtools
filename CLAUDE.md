@@ -66,6 +66,7 @@ Each utility needs:
 - `...utilityPwa("<utility>", outDir)` in `plugins` in `vite.webtools.config.ts` (generates `/<utility>/sw.js`).
 - `public/<utility>/manifest.webmanifest` with its own `id`, `start_url` and `scope` (`/<utility>/`), linked from its HTML entry together with `theme-color`.
 - `registerSW("<utility>")` from `@lib/registerSW` in its `main.tsx`.
+- `<PwaPrompt>` from `@components/PwaPrompt` in its `App.tsx` (install and update popup), with `installDismissedAt` kept in the utility's own settings store.
 
 Non-negotiable: keep each service worker scoped to its utility, never let the plugin inject a manifest or register script into HTML (it would land on every page), never delete other apps' caches, never cache user data, and prefix storage keys per app. Site pages and the root website are not PWAs.
 
@@ -87,7 +88,7 @@ Every public page needs a unique title and description, a canonical URL, Open Gr
 2. Create `<name>/index.html` (with `<div id="root"></div>`) and add it to `vite.webtools.config.ts`. Mount the app in `main.tsx` with `createRoot` inside `<StrictMode>`.
 3. Add its metadata to `src/shared/config/site.ts` (this feeds nav, home, About and Privacy).
 4. Add it to `public/sitemap.xml`.
-5. Make it a PWA (see PWA above and `docs/pwa.md`): `utilityPwa()` entry, `public/<name>/manifest.webmanifest` linked from its HTML, and `registerSW("<name>")` in `main.tsx`.
+5. Make it a PWA (see PWA above and `docs/pwa.md`): `utilityPwa()` entry, `public/<name>/manifest.webmanifest` linked from its HTML, `registerSW("<name>")` in `main.tsx`, and `<PwaPrompt>` in `App.tsx`.
 6. Run `pnpm check` and `pnpm build`, then test install and offline with `pnpm preview`.
 
 ## Working rules

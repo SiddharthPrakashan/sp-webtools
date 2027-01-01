@@ -12,6 +12,7 @@ import {
 
 import { ErrorAlert } from "@components/ErrorAlert";
 import { Layout } from "@components/Layout";
+import { PwaPrompt } from "@components/PwaPrompt";
 import { buttonVariants } from "@ui/button";
 import { siteConfig, webtoolsChrome } from "@config/site";
 import { cn } from "@lib/utils";
@@ -46,6 +47,11 @@ export default function App() {
   const setRelationship = useIgSettingsStore((state) => state.setRelationship);
   const tagFilters = useIgSettingsStore((state) => state.tagFilters);
   const toggleTagFilter = useIgSettingsStore((state) => state.toggleTagFilter);
+
+  const installDismissedAt = useIgSettingsStore(
+    (state) => state.installDismissedAt,
+  );
+  const dismissInstall = useIgSettingsStore((state) => state.dismissInstall);
 
   const [search, setSearch] = useState("");
   const [importing, setImporting] = useState(false);
@@ -376,6 +382,11 @@ export default function App() {
           </section>
         )}
       </div>
+      <PwaPrompt
+        appName="IG Followers Check"
+        installDismissedAt={installDismissedAt}
+        onInstallDismiss={dismissInstall}
+      />
     </Layout>
   );
 }
