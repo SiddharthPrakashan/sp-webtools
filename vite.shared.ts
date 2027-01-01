@@ -209,10 +209,27 @@ function notFoundPage(): Plugin {
 }
 
 /**
+ * Brand icons from `public/assets/` that every utility precaches so the tab
+ * icon, navbar logo and install icons work offline. Their names are not
+ * hashed, so Workbox stores a content revision for each: a changed icon is
+ * downloaded again by the next build's service worker. Keep in sync with the
+ * icons referenced by the utility HTML entries and manifests.
+ */
+const pwaIcons = [
+  "assets/favicon.ico",
+  "assets/favicon-16x16.png",
+  "assets/favicon-32x32.png",
+  "assets/apple-touch-icon.png",
+  "assets/android-chrome-192x192.png",
+  "assets/android-chrome-512x512.png",
+];
+
+/**
  * Makes a utility an installable PWA (docs/pwa.md). Generates a Workbox
  * service worker at `/<utility>/sw.js`, scoped to `/<utility>/`, that
- * precaches the utility page plus the scripts and styles its built HTML
- * references, and caches other build scripts and styles on first use.
+ * precaches the utility page, the scripts and styles its built HTML
+ * references and the shared brand icons (`pwaIcons`), and caches other build
+ * scripts and styles on first use.
  *
  * The web manifest is a static file (`public/<utility>/manifest.webmanifest`)
  * linked from the utility's HTML entry, and the page registers the worker
@@ -240,7 +257,11 @@ export function utilityPwa(utility: string, outDir: string): Plugin[] {
       globPatterns: [
         `${utility}/index.html`,
         `${utility}/manifest.webmanifest`,
+        ...pwaIcons,
       ],
+      // The plugin's default treats everything in assets/ as hashed (no
+      // revision). Only Vite's scripts and styles are; the icons need one.
+      dontCacheBustURLsMatching: /^assets\/.+\.(?:js|css)$/,
       manifestTransforms: [
         (entries) => {
           // Workbox lists files relative to the build folder; the worker

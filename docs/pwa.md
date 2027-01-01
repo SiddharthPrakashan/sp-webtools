@@ -38,9 +38,9 @@ plugins: [
 ## Service worker
 
 - Register it from the utility's `main.tsx` with `registerSW("<utility>")` from `@lib/registerSW`. It registers `/<utility>/sw.js` with scope `/<utility>/`, in production only (the dev server builds no service worker; test with `pnpm build && pnpm preview`).
-- Precache: the utility page (served from its clean URL `/<utility>/`), its manifest, and the hashed scripts and styles its built HTML references.
+- Precache: the utility page (served from its clean URL `/<utility>/`), its manifest, the hashed scripts and styles its built HTML references, and the shared brand icons listed in `pwaIcons` in `vite.shared.ts` (favicons, apple-touch-icon, android-chrome 192/512; about 313 KB). The icons are not hashed, so Workbox stores a content revision and the next build re-downloads an icon that changed. If a utility uses another icon, add it to `pwaIcons`.
 - Navigations within `/<utility>/` are served from the precached page, so the utility works offline.
-- Other build scripts and styles in `/assets/` (lazy chunks) are cached on first use (cache first, cache `<utility>-assets`). Brand images in `/assets/` are not hashed and are not cached.
+- Other build scripts and styles in `/assets/` (lazy chunks) are cached on first use (cache first, cache `<utility>-assets`). Other images in `/assets/` (logos for link previews, credits photos) are not cached.
 - Updates: `skipWaiting` + `clientsClaim`. A new build activates right away and is used on the next page load.
 - Cache names are prefixed with the utility name (Workbox `cacheId`). Outdated precaches are cleaned up for this worker's scope only; never delete another app's caches.
 - Never cache user files, parsed results or other sensitive data. User data stays in IndexedDB / `localStorage`, never in Cache Storage.
