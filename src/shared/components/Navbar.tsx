@@ -12,14 +12,12 @@ function normalizePath(path: string) {
 
 interface NavbarProps {
   site: SiteChrome;
-  /** See `currentPath` in Layout. */
-  currentPath: string | null;
 }
 
-export function Navbar({ site, currentPath: pagePath }: NavbarProps) {
+export function Navbar({ site }: NavbarProps) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
-  const currentPath = pagePath === null ? null : normalizePath(pagePath);
+  const currentPath = normalizePath(window.location.pathname);
 
   useEffect(() => {
     if (!open) return;

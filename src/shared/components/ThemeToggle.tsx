@@ -16,11 +16,7 @@ export function ThemeToggle() {
       title={label}
       onClick={() => setTheme(isDark ? "light" : "dark")}
     >
-      {/* The icon follows the .dark class that the pre-paint theme script
-          sets on <html>, so prerendered HTML shows the right one before the
-          stored preference is restored on the client. */}
-      <Sun className="hidden dark:block" aria-hidden="true" />
-      <Moon className="dark:hidden" aria-hidden="true" />
+      {isDark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
     </Button>
   );
 }

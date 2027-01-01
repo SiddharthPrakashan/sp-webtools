@@ -44,10 +44,6 @@ export const useIgSettingsStore = create<IgSettingsState>()(
       // v2 removed the "all" and "mutual" views.
       version: 2,
       storage: createJSONStorage(() => localStorage),
-      // No browser storage while prerendering. In the browser the filters are
-      // restored immediately; they only affect the results view, which is
-      // never part of the prerendered or first rendered markup.
-      skipHydration: import.meta.env.SSR,
       migrate: (persisted) => {
         const state = (persisted ?? {}) as Partial<IgSettingsState>;
         return {
