@@ -61,6 +61,7 @@ Our website uses browser storage technologies, including `localStorage` and Inde
 
 - `localStorage` is used for small settings and preferences, such as your light or dark mode choice.
 - IndexedDB is used for larger application data, such as records you import into a tool, so that your data can be viewed again without re-uploading it.
+- Installable tools use a service worker and the browser's Cache Storage to keep a copy of the tool's own page, scripts, styles and icons so it can load offline. Your files and results are never stored there.
 
 Unlike cookies, local storage and IndexedDB do not automatically send stored values to our servers with every HTTP request. Information stored this way stays in your browser and is not uploaded to our servers.
 

@@ -12,7 +12,6 @@ dist
 dist-webtools
 dist-root
 dist-ssr
-.prerender
 *.local
 
 # Editor directories and files

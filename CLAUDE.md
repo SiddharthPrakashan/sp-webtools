@@ -2,14 +2,14 @@
 
 ## Project
 
-SP WebTools (https://spwebtools.com): independent, privacy-focused browser utilities. Vite **multi-page app** (MPA), MIT licensed, deployed on Cloudflare Pages. The same repo also builds the root website (https://siddharthprakashan.com) as a separate Cloudflare Pages project; see `docs/vite-config.md`.
+SP WebTools (https://spwebtools.com): independent, privacy-focused browser utilities. Vite **multi-page app** (MPA), MIT licensed, deployed on Cloudflare Pages. Plain client-side rendering: no SSR or static prerendering. The same repo also builds the root website (https://siddharthprakashan.com) as a separate Cloudflare Pages project; see `docs/vite-config.md`.
 
-**Stack:** React 19, TypeScript, Vite 8, Tailwind CSS 4, shadcn/ui, Lucide React, AG Grid Community, Zustand, Dexie, ESLint, Prettier. Package manager: **pnpm only**.
+**Stack:** React 19, TypeScript, Vite 8, Tailwind CSS 4, shadcn/ui, Lucide React, AG Grid Community, Zustand, Dexie, vite-plugin-pwa, ESLint, Prettier. Package manager: **pnpm only**.
 
 ## Commands
 
 - `pnpm dev` / `pnpm preview`: SP WebTools. `pnpm dev:root` / `pnpm preview:root`: root website
-- `pnpm build`: type check and build both sites. `pnpm build:webtools` → `dist-webtools/` (client build, SSR build, then prerender; see `docs/vite-config.md`), `pnpm build:root` → `dist-root/`
+- `pnpm build`: type check and build both sites. `pnpm build:webtools` → `dist-webtools/`, `pnpm build:root` → `dist-root/`
 - `pnpm check`: type check and lint
 - `pnpm add <pkg>` / `pnpm add -D <pkg>` / `pnpm remove <pkg>`
 
@@ -32,10 +32,6 @@ Never use npm or yarn. Never edit `pnpm-lock.yaml` by hand.
 - Direct navigation and refresh must work on every page.
 - Add new HTML entries to `vite.webtools.config.ts` (or `vite.root.config.ts` for the root website). Shared Vite settings live in `vite.shared.ts`.
 - Keep a top-level `404.html` so Cloudflare Pages does not treat the site as an SPA.
-
-## Static generation
-
-SP WebTools pages are prerendered at build time and hydrated in the browser (`docs/vite-config.md`). Every WebTools HTML entry needs `<div id="root"><!--app-html--></div>` and a mapping in `src/entry-server.tsx`; the build fails otherwise. Components must render the same markup in Node and on the first browser render: no `window`/`document`/storage access during render or at module scope.
 
 ## Import aliases
 
@@ -63,9 +59,16 @@ Use aliases, not deep relative paths. Keep Vite and `tsconfig` in sync.
 
 ## PWA
 
-Each utility is its own installable PWA with files in `public/<utility>/`. **Before touching a manifest, service worker or offline behavior, read `docs/pwa.md`.**
+**Every utility must be its own installable PWA.** Service workers are generated with `vite-plugin-pwa` via `utilityPwa()` in `vite.shared.ts`. **Before touching a manifest, service worker or offline behavior, read `docs/pwa.md`.**
 
-Non-negotiable: keep each service worker scoped to its utility, never delete other apps' caches, never cache user data, and prefix storage keys per app.
+Each utility needs:
+
+- `...utilityPwa("<utility>", outDir)` in `plugins` in `vite.webtools.config.ts` (generates `/<utility>/sw.js`).
+- `public/<utility>/manifest.webmanifest` with its own `id`, `start_url` and `scope` (`/<utility>/`), linked from its HTML entry together with `theme-color`.
+- `registerSW("<utility>")` from `@lib/registerSW` in its `main.tsx`.
+- `<PwaPrompt>` from `@components/PwaPrompt` in its `App.tsx` (install and update popup), with `installDismissedAt` kept in the utility's own settings store.
+
+Non-negotiable: keep each service worker scoped to its utility, never let the plugin inject a manifest or register script into HTML (it would land on every page), never delete other apps' caches, never cache user data, and prefix storage keys per app. Site pages and the root website are not PWAs.
 
 ## Privacy and security
 
@@ -82,10 +85,11 @@ Every public page needs a unique title and description, a canonical URL, Open Gr
 ## Adding a utility
 
 1. Create `src/apps/<name>/` with `main.tsx` and `App.tsx`.
-2. Create `<name>/index.html` (root: `<div id="root"><!--app-html--></div>`), add it to `vite.webtools.config.ts` and map it in `src/entry-server.tsx`; mount with `mountPage()` from `@lib/mount-page` in `main.tsx`.
+2. Create `<name>/index.html` (with `<div id="root"></div>`) and add it to `vite.webtools.config.ts`. Mount the app in `main.tsx` with `createRoot` inside `<StrictMode>`.
 3. Add its metadata to `src/shared/config/site.ts` (this feeds nav, home, About and Privacy).
-4. Add it to `public/sitemap.xml`, and add PWA files in `public/<name>/` if needed.
-5. Run `pnpm check` and `pnpm build`.
+4. Add it to `public/sitemap.xml`.
+5. Make it a PWA (see PWA above and `docs/pwa.md`): `utilityPwa()` entry, `public/<name>/manifest.webmanifest` linked from its HTML, `registerSW("<name>")` in `main.tsx`, and `<PwaPrompt>` in `App.tsx`.
+6. Run `pnpm check` and `pnpm build`, then test install and offline with `pnpm preview`.
 
 ## Working rules
 

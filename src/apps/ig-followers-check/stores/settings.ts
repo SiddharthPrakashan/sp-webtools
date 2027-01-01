@@ -18,18 +18,23 @@ interface IgSettingsState {
   relationship: RelationshipFilter;
   tagFilters: TagFilter[];
   pageSize: PageSize;
+  /** When the install popup was last dismissed (ms since epoch). */
+  installDismissedAt: number | null;
+  dismissInstall: () => void;
   setPageSize: (pageSize: PageSize) => void;
   setRelationship: (relationship: RelationshipFilter) => void;
   toggleTagFilter: (tag: TagFilter) => void;
 }
 
-/** Filter preferences only; account records live in IndexedDB (db.ts). */
+/** Small UI preferences only; account records live in IndexedDB (db.ts). */
 export const useIgSettingsStore = create<IgSettingsState>()(
   persist(
     (set) => ({
       relationship: "nonFollowers",
       tagFilters: [],
       pageSize: 100,
+      installDismissedAt: null,
+      dismissInstall: () => set({ installDismissedAt: Date.now() }),
       setPageSize: (pageSize) => set({ pageSize }),
       setRelationship: (relationship) => set({ relationship }),
       toggleTagFilter: (tag) =>
@@ -41,13 +46,9 @@ export const useIgSettingsStore = create<IgSettingsState>()(
     }),
     {
       name: "ig-followers-check:settings",
-      // v2 removed the "all" and "mutual" views.
-      version: 2,
+      // v2 removed the "all" and "mutual" views; v3 added installDismissedAt.
+      version: 3,
       storage: createJSONStorage(() => localStorage),
-      // No browser storage while prerendering. In the browser the filters are
-      // restored immediately; they only affect the results view, which is
-      // never part of the prerendered or first rendered markup.
-      skipHydration: import.meta.env.SSR,
       migrate: (persisted) => {
         const state = (persisted ?? {}) as Partial<IgSettingsState>;
         return {
@@ -56,12 +57,14 @@ export const useIgSettingsStore = create<IgSettingsState>()(
             : "nonFollowers",
           tagFilters: Array.isArray(state.tagFilters) ? state.tagFilters : [],
           pageSize: isPageSize(state.pageSize) ? state.pageSize : 100,
+          installDismissedAt: null,
         } as IgSettingsState;
       },
       partialize: (state) => ({
         relationship: state.relationship,
         tagFilters: state.tagFilters,
         pageSize: state.pageSize,
+        installDismissedAt: state.installDismissedAt,
       }),
     },
   ),

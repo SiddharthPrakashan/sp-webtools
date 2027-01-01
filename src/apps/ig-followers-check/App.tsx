@@ -12,6 +12,7 @@ import {
 
 import { ErrorAlert } from "@components/ErrorAlert";
 import { Layout } from "@components/Layout";
+import { PwaPrompt } from "@components/PwaPrompt";
 import { buttonVariants } from "@ui/button";
 import { siteConfig, webtoolsChrome } from "@config/site";
 import { cn } from "@lib/utils";
@@ -46,6 +47,11 @@ export default function App() {
   const setRelationship = useIgSettingsStore((state) => state.setRelationship);
   const tagFilters = useIgSettingsStore((state) => state.tagFilters);
   const toggleTagFilter = useIgSettingsStore((state) => state.toggleTagFilter);
+
+  const installDismissedAt = useIgSettingsStore(
+    (state) => state.installDismissedAt,
+  );
+  const dismissInstall = useIgSettingsStore((state) => state.dismissInstall);
 
   const [search, setSearch] = useState("");
   const [importing, setImporting] = useState(false);
@@ -120,7 +126,7 @@ export default function App() {
   );
 
   return (
-    <Layout site={webtoolsChrome} currentPath="/ig-followers-check/">
+    <Layout site={webtoolsChrome}>
       <div className="space-y-8">
         <header className="max-w-3xl space-y-3">
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
@@ -218,10 +224,12 @@ export default function App() {
           )}
         </section>
 
-        {/* Saved records load from IndexedDB after the page mounts. Until then
-            (including in the prerendered HTML) show the export instructions,
-            like the import button, which also assumes there are no records. */}
-        {!records?.length ? (
+        {records === undefined ? (
+          <p className="flex items-center gap-2 text-muted-foreground">
+            <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
+            Loading saved results…
+          </p>
+        ) : !hasRecords ? (
           <section
             aria-labelledby="how-heading"
             className="max-w-3xl space-y-4 rounded-xl border p-6"
@@ -374,6 +382,11 @@ export default function App() {
           </section>
         )}
       </div>
+      <PwaPrompt
+        appName="IG Followers Check"
+        installDismissedAt={installDismissedAt}
+        onInstallDismiss={dismissInstall}
+      />
     </Layout>
   );
 }

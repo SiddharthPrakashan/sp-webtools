@@ -9,7 +9,7 @@ interface AppProps {
 
 export default function App({ page }: AppProps) {
   return (
-    <Layout site={rootChrome} currentPath={page === "home" ? "/" : null}>
+    <Layout site={rootChrome}>
       {page === "home" ? <Home /> : <NotFound />}
     </Layout>
   );

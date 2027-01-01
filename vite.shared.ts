@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin, type UserConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import mkcert from "vite-plugin-mkcert";
+import { VitePWA } from "vite-plugin-pwa";
 import tailwindcss from "@tailwindcss/vite";
 
 /** Absolute path of the repository root. */
@@ -207,6 +208,107 @@ function notFoundPage(): Plugin {
   };
 }
 
+/**
+ * Brand icons from `public/assets/` that every utility precaches so the tab
+ * icon, navbar logo and install icons work offline. Their names are not
+ * hashed, so Workbox stores a content revision for each: a changed icon is
+ * downloaded again by the next build's service worker. Keep in sync with the
+ * icons referenced by the utility HTML entries and manifests.
+ */
+const pwaIcons = [
+  "assets/favicon.ico",
+  "assets/favicon-16x16.png",
+  "assets/favicon-32x32.png",
+  "assets/apple-touch-icon.png",
+  "assets/android-chrome-192x192.png",
+  "assets/android-chrome-512x512.png",
+];
+
+/**
+ * Makes a utility an installable PWA (docs/pwa.md). Generates a Workbox
+ * service worker at `/<utility>/sw.js`, scoped to `/<utility>/`, that
+ * precaches the utility page, the scripts and styles its built HTML
+ * references and the shared brand icons (`pwaIcons`), and caches other build
+ * scripts and styles on first use.
+ *
+ * The web manifest is a static file (`public/<utility>/manifest.webmanifest`)
+ * linked from the utility's HTML entry, and the page registers the worker
+ * with `registerSW()` from `@lib/registerSW`. The plugin injects nothing into
+ * HTML, so other pages never get this utility's manifest or service worker.
+ */
+export function utilityPwa(utility: string, outDir: string): Plugin[] {
+  const scope = `/${utility}/`;
+
+  return VitePWA({
+    strategies: "generateSW",
+    registerType: "autoUpdate",
+    injectRegister: false,
+    manifest: false,
+    includeManifestIcons: false,
+    filename: `${utility}/sw.js`,
+    scope,
+    workbox: {
+      // Cache names start with the utility name, and cleanup only touches
+      // this worker's own precaches (Workbox matches the registration scope).
+      cacheId: utility,
+      cleanupOutdatedCaches: true,
+      clientsClaim: true,
+      skipWaiting: true,
+      globPatterns: [
+        `${utility}/index.html`,
+        `${utility}/manifest.webmanifest`,
+        ...pwaIcons,
+      ],
+      // The plugin's default treats everything in assets/ as hashed (no
+      // revision). Only Vite's scripts and styles are; the icons need one.
+      dontCacheBustURLsMatching: /^assets\/.+\.(?:js|css)$/,
+      manifestTransforms: [
+        (entries) => {
+          // Workbox lists files relative to the build folder; the worker
+          // resolves URLs against its own location, so make them absolute.
+          // Serve the page from its clean URL, as Cloudflare Pages does.
+          const manifest = entries.map((entry) => ({
+            ...entry,
+            url:
+              entry.url === `${utility}/index.html` ? scope : `/${entry.url}`,
+          }));
+          // Hashed scripts, styles and preloads referenced by the page.
+          const html = readFileSync(
+            path.join(outDir, utility, "index.html"),
+            "utf-8",
+          );
+          const assets = new Set(
+            [
+              ...html.matchAll(/(?:src|href)="(\/assets\/[^"]+\.(?:js|css))"/g),
+            ].map((match) => match[1]),
+          );
+          for (const url of assets) {
+            manifest.push({ url, revision: null, size: 0 });
+          }
+          return { manifest };
+        },
+      ],
+      navigateFallback: scope,
+      navigateFallbackAllowlist: [new RegExp(`^${scope}`)],
+      runtimeCaching: [
+        {
+          // Hashed scripts and styles the page loads later (lazy chunks). Brand
+          // images in /assets/ are not hashed, so they are left to the network.
+          // Never user data: files are processed in memory and results are
+          // stored in IndexedDB, not fetched.
+          urlPattern: ({ url, sameOrigin }) =>
+            sameOrigin && /^\/assets\/.+\.(?:js|css)$/.test(url.pathname),
+          handler: "CacheFirst",
+          options: {
+            cacheName: `${utility}-assets`,
+            expiration: { maxEntries: 100 },
+          },
+        },
+      ],
+    },
+  });
+}
+
 interface SiteConfigOptions {
   /** Folder containing the site's HTML entries. */
   root: string;
@@ -242,7 +344,6 @@ export function createSiteConfig(options: SiteConfigOptions): UserConfig {
     ],
     define: {
       __APP_VERSION__: JSON.stringify(pkg.version),
-      __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()),
     },
     resolve: {
       alias: {

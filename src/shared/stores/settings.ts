@@ -25,9 +25,6 @@ export const useSettingsStore = create<SettingsState>()(
       name: SETTINGS_STORAGE_KEY,
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({ theme: state.theme }),
-      // Pages are prerendered with the default theme, so the stored value is
-      // restored after React hydrates (useApplyTheme in @hooks/useTheme).
-      skipHydration: true,
     },
   ),
 );
