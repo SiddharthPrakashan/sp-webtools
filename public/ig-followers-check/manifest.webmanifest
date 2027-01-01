@@ -1,0 +1,23 @@
+{
+  "id": "/ig-followers-check/",
+  "name": "IG Followers Check | SP WebTools",
+  "short_name": "IG Followers",
+  "description": "See who doesn't follow you back using your Instagram data export, processed entirely in your browser.",
+  "start_url": "/ig-followers-check/",
+  "scope": "/ig-followers-check/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/assets/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

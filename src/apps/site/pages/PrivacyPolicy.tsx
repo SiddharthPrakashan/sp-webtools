@@ -134,6 +134,12 @@ export default function PrivacyPolicy() {
             import into a tool, so that your data can be viewed again without
             re-uploading it.
           </li>
+          <li>
+            Installable tools use a service worker and the browser&apos;s Cache
+            Storage to keep a copy of the tool&apos;s own page, scripts and
+            styles so it can load offline. Your files and results are never
+            stored there.
+          </li>
         </ul>
         <p>
           Unlike cookies, local storage and IndexedDB do not automatically send
