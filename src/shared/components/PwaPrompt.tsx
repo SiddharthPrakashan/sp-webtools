@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Download, RefreshCw, X } from "lucide-react";
 
 import { Button } from "@ui/button";
+import { cn } from "@lib/utils";
 import { usePwaStore } from "@shared/stores/pwa";
 
 /** How long the install popup stays hidden after the user dismisses it. */
@@ -14,6 +15,8 @@ interface PwaPromptProps {
   installDismissedAt: number | null;
   /** Called when the user declines to install. Persist the time. */
   onInstallDismiss: () => void;
+  /** For example a `bottom-*` offset, to clear controls at the bottom. */
+  className?: string;
 }
 
 /**
@@ -25,6 +28,7 @@ export function PwaPrompt({
   appName,
   installDismissedAt,
   onInstallDismiss,
+  className,
 }: PwaPromptProps) {
   const { installEvent, iosInstall, updateReady } = usePwaStore();
   const [openedAt] = useState(() => Date.now());
@@ -91,7 +95,10 @@ export function PwaPrompt({
   return (
     <div
       aria-live="polite"
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-40 p-4"
+      className={cn(
+        "pointer-events-none fixed inset-x-0 bottom-0 z-40 p-4",
+        className,
+      )}
     >
       {popup}
     </div>

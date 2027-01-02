@@ -29,7 +29,7 @@ function WhatsAppIcon() {
 
 const actionClass = cn(
   buttonVariants({ variant: "ghost" }),
-  "relative h-14 flex-col gap-1 rounded-none px-1 text-xs",
+  "h-9 rounded-none px-0 sm:h-full sm:px-5 [&_svg:not([class*='size-'])]:size-5",
 );
 
 interface ContactCardProps {
@@ -71,7 +71,7 @@ export function ContactCard({
       aria-label={`${label} ${name}`}
       title={label}
       onClick={onClick}
-      className="text-muted-foreground"
+      className="size-8 text-muted-foreground"
     >
       {icon}
     </Button>
@@ -80,11 +80,11 @@ export function ContactCard({
   return (
     <li
       className={cn(
-        "flex flex-col overflow-hidden rounded-xl border",
+        "flex flex-col overflow-hidden rounded-lg border sm:flex-row",
         selected && "border-primary ring-1 ring-primary",
       )}
     >
-      <div className="flex-1 space-y-1 px-4 pt-3 pb-2">
+      <div className="min-w-0 flex-1 px-3 pt-1.5 pb-0.5">
         <div className="flex items-start justify-between gap-3">
           <label className="flex min-w-0 items-start gap-2.5">
             {selecting && (
@@ -95,11 +95,13 @@ export function ContactCard({
                 className="mt-1 size-4 shrink-0 accent-primary"
               />
             )}
-            <span className="min-w-0 font-semibold wrap-anywhere">{name}</span>
+            <span className="min-w-0 text-sm leading-6 font-semibold wrap-anywhere">
+              {name}
+            </span>
           </label>
           {category && (
             <span
-              className="mt-0.5 flex max-w-[50%] shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs"
+              className="flex max-w-[50%] shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs"
               style={{
                 borderColor: category.color,
                 backgroundColor: `color-mix(in srgb, ${category.color} 15%, transparent)`,
@@ -114,7 +116,7 @@ export function ContactCard({
             </span>
           )}
         </div>
-        <div className="flex min-h-9 items-center justify-between gap-2">
+        <div className="flex min-h-8 items-center justify-between gap-2">
           <PhoneNumber
             phone={phone}
             label={formatPhone(phone, countryCode)}
@@ -137,41 +139,42 @@ export function ContactCard({
         </div>
       </div>
 
-      <div className="grid grid-cols-4 divide-x border-t">
+      <div className="grid shrink-0 grid-cols-4 divide-x border-t sm:border-t-0 sm:border-l">
         <a
           href={callUrl(phone)}
           aria-label={`Call ${name}`}
+          title="Call"
           onClick={onUse}
           className={actionClass}
         >
           <Phone aria-hidden="true" />
-          Call
         </a>
         <a
           href={smsUrl(phone)}
           aria-label={`SMS ${name}`}
+          title="SMS"
           onClick={onUse}
           className={actionClass}
         >
           <MessageSquare aria-hidden="true" />
-          SMS
         </a>
         <a
           href={whatsAppUrl(phone)}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`WhatsApp ${name} (opens in a new tab)`}
+          title="WhatsApp"
           onClick={onUse}
           className={actionClass}
         >
           <WhatsAppIcon />
-          WhatsApp
         </a>
         <button
           type="button"
           aria-label={
             note ? `Note for ${name} (has a note)` : `Add note for ${name}`
           }
+          title="Note"
           onClick={onNote}
           className={actionClass}
         >
@@ -185,7 +188,6 @@ export function ContactCard({
               />
             )}
           </span>
-          Note
         </button>
       </div>
     </li>
