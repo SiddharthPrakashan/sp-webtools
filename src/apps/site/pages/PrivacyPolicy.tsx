@@ -12,7 +12,7 @@ function ExternalLink({ href }: { href: string }) {
 // Source: docs/privacy-policy.md. Keep both in sync.
 export default function PrivacyPolicy() {
   return (
-    <LegalPage title="Privacy Policy" lastUpdated="December 16, 2026">
+    <LegalPage title="Privacy Policy" lastUpdated="January 3, 2027">
       <p>
         Welcome to <strong>{siteConfig.name}</strong> (
         <code>{siteConfig.url}</code>). Your privacy is important to us. This
@@ -75,6 +75,13 @@ export default function PrivacyPolicy() {
           <li>
             Instagram followers export analyzer (
             <a href="/ig-followers-check/">ig-followers-check</a>).
+          </li>
+          <li>
+            Temporary contact manager (
+            <a href="/temp-phonebook/">temp-phonebook</a>). Names, phone numbers
+            and notes you save are stored in IndexedDB on your device. A phone
+            number is passed to your phone, messaging app or WhatsApp only when
+            you choose to call, text or open a chat.
           </li>
           <li>
             Other browser-based utilities that may be introduced in the future.

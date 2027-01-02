@@ -34,7 +34,8 @@
       "@apps/*": ["./src/apps/*"],
       "@site/*": ["./src/apps/site/*"],
       "@root/*": ["./src/apps/root/*"],
-      "@ig-followers-check/*": ["./src/apps/ig-followers-check/*"]
+      "@ig-followers-check/*": ["./src/apps/ig-followers-check/*"],
+      "@temp-phonebook/*": ["./src/apps/temp-phonebook/*"]
     }
   },
   "include": ["src"]

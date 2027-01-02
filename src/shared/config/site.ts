@@ -64,6 +64,13 @@ export const tools: Tool[] = [
       "See who doesn't follow you back using your Instagram data export, processed entirely in your browser.",
     href: "/ig-followers-check/",
   },
+  {
+    slug: "temp-phonebook",
+    name: "SP Phonebook",
+    description:
+      "Save temporary contacts without cluttering your phone's contact list, stored only on your device.",
+    href: "/temp-phonebook/",
+  },
 ];
 
 export const mainNav: NavLink[] = [

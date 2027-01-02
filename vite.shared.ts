@@ -363,6 +363,7 @@ export function createSiteConfig(options: SiteConfigOptions): UserConfig {
         "@site": fromRoot("src/apps/site"),
         "@root": fromRoot("src/apps/root"),
         "@ig-followers-check": fromRoot("src/apps/ig-followers-check"),
+        "@temp-phonebook": fromRoot("src/apps/temp-phonebook"),
       },
     },
 
@@ -395,7 +396,15 @@ export function createSiteConfig(options: SiteConfigOptions): UserConfig {
             groups: [
               {
                 name: "vendor",
-                test: /[\\/]node_modules[\\/]/,
+                test: /[\\/]node_modules[\\/](?!\.pnpm|dexie)/,
+                minShareCount: 2,
+                priority: 1,
+              },
+              {
+                // Shared by utilities but not by site pages, so keep it out of
+                // the vendor chunk. The lower priority leaves React in vendor.
+                name: "dexie",
+                test: /[\\/]node_modules[\\/]dexie/,
                 minShareCount: 2,
               },
               {

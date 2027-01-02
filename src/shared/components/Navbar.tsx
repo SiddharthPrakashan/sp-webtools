@@ -26,7 +26,7 @@ export function Navbar({ site }: NavbarProps) {
       if (event.key === "Escape") setOpen(false);
     };
     // Close the mobile menu if the viewport grows to the desktop layout.
-    const desktop = window.matchMedia("(min-width: 768px)");
+    const desktop = window.matchMedia("(min-width: 1024px)");
     const onChange = (event: MediaQueryListEvent) => {
       if (event.matches) setOpen(false);
     };
@@ -70,7 +70,7 @@ export function Navbar({ site }: NavbarProps) {
           <span className="sm:hidden">{site.shortName}</span>
         </a>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {site.mainNav.map((link) => (
             <li key={link.href}>
               <a
@@ -86,12 +86,12 @@ export function Navbar({ site }: NavbarProps) {
           ))}
         </ul>
 
-        <div className="flex items-center gap-1 md:ml-auto">
+        <div className="flex items-center gap-1 lg:ml-auto">
           <ThemeToggle />
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden"
+            className="lg:hidden"
             aria-expanded={open}
             aria-controls={menuId}
             aria-label={open ? "Close menu" : "Open menu"}
@@ -102,7 +102,7 @@ export function Navbar({ site }: NavbarProps) {
         </div>
       </nav>
 
-      <div id={menuId} hidden={!open} className="border-t md:hidden">
+      <div id={menuId} hidden={!open} className="border-t lg:hidden">
         <ul className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 sm:px-6">
           {site.mainNav.map((link) => (
             <li key={link.href}>

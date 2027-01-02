@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated: December 16, 2026**
+**Last updated: January 3, 2027**
 
 Welcome to **SP WebTools** (`https://spwebtools.com`). Your privacy is important to us. This Privacy Policy explains how our website handles information, how browser storage works, and how third-party services may collect information when you use our website.
 
@@ -39,6 +39,7 @@ Our utility tools are designed to process files and user inputs directly within 
 Examples include:
 
 - Instagram followers export analyzer (ig-followers-check).
+- Temporary contact manager (temp-phonebook). Names, phone numbers and notes you save are stored in IndexedDB on your device. A phone number is passed to your phone, messaging app or WhatsApp only when you choose to call, text or open a chat.
 - Other browser-based utilities that may be introduced in the future.
 
 **We do not upload your selected files or tool inputs to our servers.**

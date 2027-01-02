@@ -21,7 +21,11 @@ export default createSiteConfig({
 
     // Utility applications
     igFollowersCheck: fromRoot("ig-followers-check/index.html"),
+    tempPhonebook: fromRoot("temp-phonebook/index.html"),
   },
   // Every utility is its own installable PWA (docs/pwa.md).
-  plugins: [...utilityPwa("ig-followers-check", outDir)],
+  plugins: [
+    ...utilityPwa("ig-followers-check", outDir),
+    ...utilityPwa("temp-phonebook", outDir),
+  ],
 });
